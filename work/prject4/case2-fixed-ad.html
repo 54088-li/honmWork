@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>课后作业：两侧固定的广告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #f3f5f7;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            color: #050505;
+            line-height: 1.9;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .w { width: 1200px; margin: 0 auto; }
+
+        .header {
+            height: 80px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .header .w { display: flex; align-items: center; height: 100%; }
+        .logo { font-size: 26px; font-weight: bold; color: #00a4ff; margin-right: 50px; }
+        .nav li { float: left; margin-right: 36px; }
+        .nav a:hover { color: #00a4ff; }
+        .back { margin-left: auto; color: #00a4ff; font-size: 14px; }
+
+        .main { padding: 40px 0 80px; }
+        .article {
+            background-color: #fff;
+            border-radius: 6px;
+            padding: 40px 50px;
+        }
+        .article h1 { font-size: 26px; margin-bottom: 10px; }
+        .article .info { color: #999; font-size: 13px; margin-bottom: 26px; }
+        .article h2 { font-size: 19px; margin: 28px 0 10px; }
+        .article p { margin-bottom: 14px; text-indent: 2em; color: #333; }
+
+        /* ================= 两侧固定的广告 ================= */
+        /* 固定定位：以浏览器可视窗口为参照，滚动页面时位置不变 */
+        .ad {
+            position: fixed;
+            top: 160px;
+            left: 50%;
+            width: 120px;
+            height: 300px;
+            padding: 20px 14px;
+            background-color: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            z-index: 10;
+        }
+
+        /* 左广告：50% 走到页面中间，再向左多走 版心一半 + 广告宽度 + 间距 */
+        .ad-left {
+            margin-left: -740px;
+        }
+
+        /* 右广告：50% 后向右走 版心一半 + 间距，即贴着版心右侧 */
+        .ad-right {
+            margin-left: 620px;
+        }
+
+        .ad .ad-img {
+            width: 100%;
+            height: 150px;
+            line-height: 150px;
+            font-size: 14px;
+            color: #fff;
+            background-color: #00a4ff;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .ad-right .ad-img { background-color: #ff5000; }
+        .ad p { line-height: 1.8; }
+
+        .footer {
+            padding: 24px 0;
+            text-align: center;
+            color: #9aa5b5;
+            font-size: 13px;
+            background-color: #2b3442;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="w">
+            <div class="logo">学成在线</div>
+            <ul class="nav">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">课程</a></li>
+                <li><a href="#">职业规划</a></li>
+            </ul>
+            <a href="index.html" class="back">返回作业目录</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="w">
+            <div class="article">
+                <h1>课后作业：两侧固定的广告</h1>
+                <p class="info">要求：使用固定定位，让广告贴在版心左右两侧，页面向下滚动时广告位置不变。</p>
+
+                <h2>固定定位的特点</h2>
+                <p>固定定位是元素固定于浏览器可视区的位置。主要使用场景是：在浏览器页面滚动时，元素的位置不会改变。</p>
+                <p>固定定位以浏览器的可视窗口为参照点移动元素，跟父元素没有任何关系，也不随滚动条滚动；同时固定定位不占有原先的位置，也是脱标的，可以看做是一种特殊的绝对定位。</p>
+
+                <h2>固定在版心右侧位置的小算法</h2>
+                <p>第一步：让固定定位的盒子 left: 50%，走到浏览器可视区（也可以看做版心）的一半位置。</p>
+                <p>第二步：让固定定位的盒子 margin-left: 版心宽度的一半距离，再多走版心宽度的一半位置，就可以让固定定位的盒子贴着版心右侧对齐了。</p>
+
+                <h2>实现说明</h2>
+                <p>本页版心宽度为 1200px，左广告使用 margin-left: -740px，右广告使用 margin-left: 620px，分别贴在版心左侧和右侧，并与版心保持 20px 的间距。</p>
+                <p>向下滚动页面可以观察：两侧广告始终停留在浏览器的同一位置，页面内容则在下面正常滚动。</p>
+
+                <h2>补充内容</h2>
+                <p>为了能够产生滚动效果，这里补充足够多的文字内容。定位的学习重点在于理解参照物：相对定位参照自己原来的位置，绝对定位参照最近一级有定位的祖先元素，固定定位参照浏览器可视窗口。</p>
+                <p>在实际开发中，两侧固定广告、顶部固定导航栏、返回顶部按钮，都是固定定位的常见应用场景。使用固定定位时要注意给页面内容留出相应的距离，避免被固定元素遮挡。</p>
+                <p>继续向下滚动，看看两侧的广告是不是一直停在那里。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 左侧固定广告 -->
+    <div class="ad ad-left">
+        <div class="ad-img">广告位</div>
+        <p>position: fixed;<br>left: 50%;<br>margin-left: -740px;</p>
+    </div>
+
+    <!-- 右侧固定广告 -->
+    <div class="ad ad-right">
+        <div class="ad-img">广告位</div>
+        <p>position: fixed;<br>left: 50%;<br>margin-left: 620px;</p>
+    </div>
+
+    <div class="footer">学成在线 · 课后作业：两侧固定的广告</div>
+
+</body>
+</html>

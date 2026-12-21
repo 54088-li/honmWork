@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="关于本站——了解「诗酒趁年华」的创作初衷、技术说明与制作流程，观看本站讲解视频并留下您的留言。">
+    <meta name="theme-color" content="#f4ead6">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <title>关于本站 · 诗酒趁年华</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <span class="logo-mark">诗</span>
+                <span>
+                    <span class="logo-text">诗酒趁年华</span>
+                    <span class="logo-sub">中国古典诗人图谱</span>
+                </span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="poets.html">诗人档案</a></li>
+                <li><a href="works.html">名篇赏析</a></li>
+                <li><a href="about.html" class="active">关于本站</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="main">
+
+    <section class="hero" style="min-height: 300px;">
+        <img src="../images/wangwei.jpg" alt="关于本站" class="hero-bg" width="207" height="275" fetchpriority="high" decoding="async">
+        <div class="container">
+            <span class="hero-tag">ABOUT · 关于本站</span>
+            <h1 style="font-size: 44px;">关于本站</h1>
+            <p class="hero-desc" style="margin-bottom: 0;">
+                让古典诗词以更轻盈的方式，走进年轻人的屏幕。
+            </p>
+        </div>
+    </section>
+
+    <!-- 创作说明 -->
+    <section class="section">
+        <div class="container">
+            <div class="about-grid reveal">
+                <div class="about-text">
+                    <h2 style="font-family: var(--font-kai); font-size: 28px; font-weight: normal; letter-spacing: 4px; margin-bottom: 18px;">创作初衷</h2>
+                    <p>
+                        “诗酒趁年华”取自苏轼《望江南》中的句子。我们想把课本里略显遥远的古典诗词，做成一个可以触摸、可以漫游的页面：打开首页，十位诗人的头像悬浮成一颗缓缓转动的星球，转动它，就像在时间里穿行。
+                    </p>
+                    <p>
+                        站点以十位诗人为主线，分为“诗人档案”与“名篇赏析”两个部分。前者用卡片与年表梳理诗人的生平与流派，后者收录十篇代表作，配合赏析提示，帮助读者从意象、声律与情感三个层面进入诗歌。
+                    </p>
+                    <p>
+                        整站采用宣纸米色、墨色与朱砂红的配色，标题使用楷体，试图在网页上还原一点书卷气。页面全部使用原生 HTML、CSS 与 JavaScript 手写完成，未使用任何第三方框架。
+                    </p>
+
+                    <h2 style="font-family: var(--font-kai); font-size: 28px; font-weight: normal; letter-spacing: 4px; margin: 30px 0 18px;">技术说明</h2>
+                    <p>
+                        首页的诗人星图使用 CSS 3D 变换（transform-style: preserve-3d）配合 JavaScript 实现：十位诗人按斐波那契球面均匀分布，拖拽时整体旋转，每个节点反向旋转以始终正对屏幕，滚轮与按钮控制缩放，点击头像弹出诗人简介。
+                    </p>
+                    <p>
+                        此外，站点还使用了弹性布局与浮动完成卡片排版，用表格呈现诗人年表，用媒体查询适配不同屏幕宽度，并为导航、按钮、卡片添加了过渡与关键帧动画。
+                    </p>
+                </div>
+
+                <div class="about-side-wrap">
+                    <aside class="about-side">
+                        <h3>站点信息</h3>
+                        <dl>
+                            <dt>站点名称</dt>
+                            <dd>诗酒趁年华</dd>
+                            <dt>副标题</dt>
+                            <dd>中国古典诗人图谱</dd>
+                            <dt>页面数量</dt>
+                            <dd>4 个（首页 + 3 个子页面）</dd>
+                            <dt>收录诗人</dt>
+                            <dd>10 位</dd>
+                            <dt>收录作品</dt>
+                            <dd>10 篇</dd>
+                            <dt>技术栈</dt>
+                            <dd>HTML5 / CSS3 / 原生 JavaScript</dd>
+                        </dl>
+                    </aside>
+
+                    <!-- 本站视频讲解（4:3），带封面图与可开关的中文字幕 -->
+                    <div class="video-slot has-video" id="siteVideo">
+                        <video src="../video/site-intro.mp4" poster="../images/site-intro-poster.jpg" controls preload="metadata" playsinline aria-label="本站视频讲解">
+                            <!-- 字幕直接内嵌为 data URL：双击本地打开（file://）时浏览器会拦截外部 .vtt，内嵌后同样可用；独立字幕文件见 video/site-intro.vtt -->
+                            <track kind="subtitles" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCgowMDowMDowMC45NDggLS0+IDAwOjAwOjAzLjkwOArlpKflrrblpb3vvIzkuIvpnaLku4vnu43miJHnmoTmnJ/mnKvkvZzlk4EKCjAwOjAwOjAzLjk0OCAtLT4gMDA6MDA6MDYuOTUxCuOAiuivl+mFkui2geW5tOWNjsK35Lit5Zu95Y+k5YW46K+X5Lq65Zu+6LCx44CLCgowMDowMDowNy4zMjYgLS0+IDAwOjAwOjExLjIxMArmlbTnq5nph4fnlKjlrqPnurjnsbPoibLjgIHloqjoibLkuI7mnLHnoILnuqLnmoTphY3oibIKCjAwOjAwOjExLjI5MCAtLT4gMDA6MDA6MTIuNzU4CueUseWbm+S4qumhtemdoue7hOaIkAoKMDA6MDA6MTMuNDI4IC0tPiAwMDowMDoxNi44NzEK6aaW6aG155qE5qC45b+D5Lqu54K55piv6L+Z6aKX5LiJ57u06K+X5Lq65pif5Zu+CgowMDowMDoxNy4yNDcgLS0+IDAwOjAwOjIxLjAxMgrlroPnlKjljp/nlJ8gSmF2YVNjcmlwdCDlrp7njrDmlpDms6LpgqPlpZHnkIPpnaLnrpfms5UKCjAwOjAwOjIxLjE3NSAtLT4gMDA6MDA6MjQuMTIzCuaKiuWNgeS9jeivl+S6uuWdh+WMgOWIhuW4g+WcqOeQg+mdouS4igoKMDA6MDA6MjQuMTYzIC0tPiAwMDowMDoyNy4yNzQK5q+P5Liq5aS05YOP5Y+N5ZCR5peL6L2s44CB5aeL57uI5q2j5a+55bGP5bmVCgowMDowMDoyNy40MzcgLS0+IDAwOjAwOjMwLjc2MgrlubbmoLnmja7liY3lkI7mt7HluqbosIPmlbTlpKflsI/lkozpgI/mmI7luqYKCjAwOjAwOjMxLjEyOCAtLT4gMDA6MDA6MzQuOTc2CuaMieS9j+m8oOagh+WPr+S7peaLluWKqOaXi+i9rO+8jOa7muWKqOa7mui9ruWPr+S7pee8qeaUvgoKMDA6MDA6MzUuMTc1IC0tPiAwMDowMDozOS4xNzkK54K55Ye75Lu75oSP5LiA5L2N6K+X5Lq677yM5bCx5Lya5by55Ye65LuW55qE566A5LuL5ZKM5Luj6KGo5L2cCgowMDowMDo0MC4yNjAgLS0+IDAwOjAwOjQzLjQ1Mwrnu6fnu63lkJHkuIvvvIzmmK/or5flnZvkuInmnbDnmoTnsr7pgInljaHniYcKCjAwOjAwOjQzLjUxMCAtLT4gMDA6MDA6NDUuOTg5CuS7peaXtumXtOi9tOWRiOeOsOeahOivl+iEieWNg+W5tAoKMDA6MDA6NDYuMDQzIC0tPiAwMDowMDo0OS4wOTQK5Lul5Y+K5Y+v5Lul5b6q546v5pKt5pS+55qE5Y+k55C06IOM5pmv6Z+z5LmQCgowMDowMDo1MC4zNzIgLS0+IDAwOjAwOjUyLjA1MwrnrKzkuozpobXmmK/or5fkurrmoaPmoYgKCjAwOjAwOjUyLjQyOSAtLT4gMDA6MDA6NTcuMjU0CuWNgeS9jeivl+S6uuS7juWxiOWOn+WIsOadjua4heeFp++8jOS7peWbvuaWh+WNoeeJh+eahOW9ouW8j+S+neasoeaOkuWIlwoKMDA6MDA6NTcuMzgxIC0tPiAwMDowMDo1OS45NDgK54K55Ye75Y2z5Y+v6Lez6L2s5Yiw5a+55bqU55qE5Luj6KGo5L2cCgowMDowMDo1OS45ODggLS0+IDAwOjAxOjAyLjUyNwrpobXpnaLkuIvmlrnov5jmlbTnkIbkuobor5fkurrlubTooagKCjAwOjAxOjAyLjY2NyAtLT4gMDA6MDE6MDYuNTM5CueUqOihqOagvOaxh+aAu+S7luS7rOeahOacneS7o+OAgeensOWPt+S4juS7o+ihqOS9nOWTgQoKMDA6MDE6MDcuODI4IC0tPiAwMDowMToxMS42MjkK56ys5LiJ6aG15piv5ZCN56+H6LWP5p6Q77yM5pS25b2V5LqG5Y2B56+H57uP5YW46K+X5paHCgowMDowMToxMS42NzMgLS0+IDAwOjAxOjEzLjcyNgrlubbpmYTmnInor7vor5fnmoTlm5vkuKrlsI/mj5DnpLoKCjAwOjAxOjEzLjc2NiAtLT4gMDA6MDE6MTYuMTg2CumhtemdouW6lemDqOWPr+S7peaSreaUvuWPpOeQtOWwj+iwgwoKMDA6MDE6MTYuMjc4IC0tPiAwMDowMToxOC42MDIK5Lul5Y+K5oiR5Yi25L2c55qE5rC05aKo5oSP5aKD55+t54mHCgowMDowMToxOS44ODQgLS0+IDAwOjAxOjIxLjgyNwrmnIDlkI7kuIDpobXmmK/lhbPkuo7mnKznq5kKCjAwOjAxOjIyLjAxNSAtLT4gMDA6MDE6MjUuMzQxCui/memHjOS7i+e7jeS6huermeeCueeahOWIm+S9nOWIneiht+WSjOaKgOacr+ivtOaYjgoKMDA6MDE6MjUuMzgxIC0tPiAwMDowMToyOC43NjYK5Yi25L2c5pe25YWI56Gu5a6a6K+X6K+N5Li76aKY5LiO5Zub6aG157uT5p6ECgowMDowMToyOC45MjkgLS0+IDAwOjAxOjMxLjg3Mwrlho3nlKggQUkg6L6F5Yqp5pW055CG5paH5qGI5ZKM6YWN6ImyCgowMDowMTozMS45MTcgLS0+IDAwOjAxOjM1LjUzOQrnhLblkI7nlKggRElWIOWKoCBDU1Mg5a6M5oiQ6aG16Z2i5biD5bGACgowMDowMTozNS42NjcgLS0+IDAwOjAxOjM5LjIwNgrmnIDlkI7liqDlhaUgSmF2YVNjcmlwdCDkuqTkupLlkozpn7Pop4bpopHntKDmnZAKCjAwOjAxOjM5LjU4NCAtLT4gMDA6MDE6NDMuNzg5CuWPs+S+p+aYr+ermeeCueS/oeaBr++8jOi/mOmihOeVmeS6huacrOermeinhumikeiusuino+eahOS9jee9rgoKMDA6MDE6NDQuODE4IC0tPiAwMDowMTo0Ny40OTkK5LiL5pa555qE55WZ6KiA6KGo5Y2V5bim5pyJ5YmN56uv5qCh6aqMCgowMDowMTo0Ny42NjMgLS0+IDAwOjAxOjUwLjYyMwrnp7DlkbzkuLrnqbrmiJbogIXpgq7nrrHmoLzlvI/kuI3mraPnoa7ml7YKCjAwOjAxOjUwLjY2MyAtLT4gMDA6MDE6NTIuNDE4CumDveS8mue7meWHuuebuOW6lOeahOaPkOekugoKMDA6MDE6NTIuNDU4IC0tPiAwMDowMTo1Ni4yMzUK5aGr5YaZ5a6M5pW05ZCO5o+Q5Lqk77yM5bCx6IO955yL5Yiw5o+Q5Lqk5oiQ5Yqf55qE5Y+N6aaICgowMDowMTo1Ny41NzIgLS0+IDAwOjAyOjAxLjIzMArku6XkuIrlsLHmmK/miJHmnJ/mnKvkvZzlk4HnmoTlhajpg6jorrLop6PvvIzosKLosKLop4LnnIsKCg==" srclang="zh-CN" label="中文字幕" default>
+                            您的浏览器不支持 HTML5 视频，请更换现代浏览器观看。
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 留言表单 -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="form-box reveal">
+                <h3>留下你的诗句</h3>
+                <p class="form-tip">如果你也喜欢古典诗词，欢迎留下你的联系方式与感受，我们会认真阅读每一条留言。</p>
+
+                <form id="contactForm" action="#" method="post" novalidate>
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label for="userName">您的称呼 <span>*</span></label>
+                            <input type="text" id="userName" name="userName" placeholder="例如：小王" autocomplete="name" aria-required="true">
+                        </div>
+                        <div class="form-item">
+                            <label for="userEmail">电子邮箱 <span>*</span></label>
+                            <input type="email" id="userEmail" name="userEmail" placeholder="example@mail.com" autocomplete="email" inputmode="email" aria-required="true">
+                        </div>
+                        <div class="form-item">
+                            <label for="userTel">联系电话</label>
+                            <input type="tel" id="userTel" name="userTel" placeholder="选填" autocomplete="tel" inputmode="tel">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label for="favoritePoet">最喜欢的诗人</label>
+                            <select id="favoritePoet" name="favoritePoet">
+                                <option value="libai">李白</option>
+                                <option value="dufu">杜甫</option>
+                                <option value="wangwei">王维</option>
+                                <option value="sushi">苏轼</option>
+                                <option value="liqingzhao">李清照</option>
+                                <option value="liyu">李煜</option>
+                                <option value="quyuan">屈原</option>
+                            </select>
+                        </div>
+                        <div class="form-item">
+                            <label>您的身份</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="identity" value="student" checked> 学生</label>
+                                <label><input type="radio" name="identity" value="teacher"> 教师</label>
+                                <label><input type="radio" name="identity" value="other"> 其他</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label>感兴趣的内容</label>
+                            <div class="check-group">
+                                <label><input type="checkbox" name="interest" value="chuci" checked> 楚辞</label>
+                                <label><input type="checkbox" name="interest" value="tangshi"> 唐诗</label>
+                                <label><input type="checkbox" name="interest" value="songci"> 宋词</label>
+                                <label><input type="checkbox" name="interest" value="shufa"> 书法</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label for="userContent">您的留言 <span>*</span></label>
+                            <textarea id="userContent" name="userContent" placeholder="说说你最喜欢的一句诗，以及它让你想起什么……" aria-required="true"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <button type="submit" class="btn">提交留言</button>
+                        <button type="reset" class="btn btn-ghost">重置</button>
+                        <span class="form-msg" id="formMsg" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="f-col">
+                    <h4>关于本站</h4>
+                    <p>“诗酒趁年华”是一个弘扬中华优秀传统文化的公益学习站点，以十位古典诗人为线索，串联起两千年的中国诗歌史。</p>
+                </div>
+                <div class="f-col">
+                    <h4>联系我们</h4>
+                    <p>邮箱：<a href="mailto:shijiu@example.com">shijiu@example.com</a><br>电话：<a href="tel:02888886666">028-8888 6666</a><br>地址：四川省成都市 · 文墨书院</p>
+                </div>
+            </div>
+            <p class="credit">制作人员：李世林</p>
+            <p class="copyright">© <span id="year">2025</span> 诗酒趁年华 · 中国古典诗人图谱　|　本站内容仅用于教学演示，图片与诗文版权归原作者所有</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

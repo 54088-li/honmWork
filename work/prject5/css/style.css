@@ -1,0 +1,1142 @@
+/* ==========================================================
+   诗酒趁年华 · 中国古典诗人图谱
+   公共样式表 style.css
+   ========================================================== */
+
+/* ---------- 1. 全局变量与重置 ---------- */
+:root {
+    --paper: #f4ead6;          /* 宣纸底色 */
+    --paper-2: #ebdfc6;
+    --card: #fbf6ea;           /* 卡片纸色 */
+    --ink: #2b2620;            /* 墨色 */
+    --ink-soft: #5d5548;
+    --ink-light: #8a8072;
+    --cinnabar: #a8322a;       /* 朱砂红 */
+    --cinnabar-dark: #8a231c;
+    --gold: #b8894a;           /* 赭石金 */
+    --jade: #4f6b5d;           /* 黛青 */
+    --line: rgba(70, 52, 30, 0.18);
+    --shadow: 0 10px 26px rgba(70, 52, 30, 0.12);
+    --font-kai: "STKaiti", "KaiTi", "Kaiti SC", "楷体", serif;
+    --font-song: "Songti SC", "STSong", "SimSun", "宋体", serif;
+    --font-hei: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: rgba(184, 137, 74, 0.55) var(--paper-2);
+    scrollbar-width: thin;
+}
+
+/* 与宣纸、赭石金配色统一的滚动条 */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--paper-2);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(184, 137, 74, 0.55);
+    border-radius: 5px;
+    border: 2px solid var(--paper-2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--gold);
+}
+
+/* 选中文字时使用朱砂红，呼应印章配色 */
+::selection {
+    color: #f7efe0;
+    background-color: rgba(168, 50, 42, 0.85);
+}
+
+body {
+    font-family: var(--font-song);
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--ink);
+    background-color: var(--paper);
+    /* 用渐变模拟宣纸的纹理与边缘 */
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.55), transparent 42%),
+        radial-gradient(circle at 85% 70%, rgba(184, 137, 74, 0.10), transparent 46%),
+        repeating-linear-gradient(0deg, rgba(120, 96, 62, 0.035) 0 1px, transparent 1px 4px);
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* ---------- 2. 通用布局 ---------- */
+.container {
+    width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 70px 0;
+}
+
+/* 区块标题：竖线 + 主标题 + 英文小标 */
+.section-head {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.section-head .cn {
+    font-family: var(--font-kai);
+    font-size: 32px;
+    letter-spacing: 6px;
+    color: var(--ink);
+}
+
+.section-head .cn::before,
+.section-head .cn::after {
+    content: "";
+    display: inline-block;
+    width: 46px;
+    height: 1px;
+    background-color: var(--gold);
+    vertical-align: 12px;
+    margin: 0 18px;
+}
+
+.section-head .en {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-hei);
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--ink-light);
+    text-transform: uppercase;
+}
+
+.section-head .desc {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+/* 印章小元素 */
+.seal {
+    display: inline-block;
+    padding: 2px 7px;
+    font-family: var(--font-kai);
+    font-size: 14px;
+    color: #f7efe0;
+    background-color: var(--cinnabar);
+    border-radius: 3px;
+    letter-spacing: 2px;
+}
+
+/* 按钮 */
+.btn {
+    display: inline-block;
+    padding: 10px 30px;
+    font-family: var(--font-kai);
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #f7efe0;
+    background-color: var(--cinnabar);
+    border: 1px solid var(--cinnabar);
+    border-radius: 3px;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--cinnabar-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(168, 50, 42, 0.3);
+}
+
+.btn-ghost {
+    color: var(--cinnabar);
+    background-color: transparent;
+}
+
+.btn-ghost:hover {
+    color: #f7efe0;
+    background-color: var(--cinnabar);
+}
+
+/* ---------- 3. 顶部导航 ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background-color: rgba(244, 234, 214, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    height: 76px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+}
+
+.brand .logo-mark {
+    width: 44px;
+    height: 44px;
+    margin-right: 12px;
+    font-family: var(--font-kai);
+    font-size: 26px;
+    line-height: 44px;
+    text-align: center;
+    color: #f7efe0;
+    background-color: var(--cinnabar);
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 rgba(43, 38, 32, 0.25);
+}
+
+.brand .logo-text {
+    font-family: var(--font-kai);
+    font-size: 22px;
+    letter-spacing: 4px;
+}
+
+.brand .logo-sub {
+    display: block;
+    font-family: var(--font-hei);
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-light);
+}
+
+.nav-list {
+    display: flex;
+}
+
+.nav-list li {
+    margin-left: 34px;
+}
+
+.nav-list a {
+    position: relative;
+    display: block;
+    padding: 6px 0;
+    font-family: var(--font-kai);
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+    transition: color 0.3s;
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--cinnabar);
+    transition: width 0.3s, left 0.3s;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+    color: var(--cinnabar);
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+    left: 0;
+    width: 100%;
+}
+
+/* ---------- 4. 首页横幅 ---------- */
+.hero {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #221d17;
+}
+
+.hero .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    opacity: 0.34;
+    filter: sepia(0.45) blur(1.5px);
+    transform: scale(1.05);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(30, 25, 19, 0.92) 0%, rgba(30, 25, 19, 0.55) 55%, rgba(30, 25, 19, 0.2) 100%);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+    color: #f4ead6;
+}
+
+.hero .hero-tag {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-family: var(--font-hei);
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-family: var(--font-kai);
+    font-size: 60px;
+    font-weight: normal;
+    letter-spacing: 10px;
+    line-height: 1.4;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: #e0b267;
+}
+
+.hero .hero-desc {
+    width: auto;
+    max-width: 560px;
+    margin: 18px 0 30px;
+    font-size: 16px;
+    color: #ddd0b8;
+    line-height: 2.1;
+}
+
+.hero .hero-actions .btn {
+    margin-right: 14px;
+}
+
+.hero .btn-ghost {
+    color: #f4ead6;
+    border-color: rgba(244, 234, 214, 0.5);
+}
+
+.hero .btn-ghost:hover {
+    background-color: rgba(244, 234, 214, 0.14);
+    color: #fff;
+}
+
+/* 横幅右下角竖排小字 */
+.hero .vertical-note {
+    position: absolute;
+    right: 46px;
+    bottom: 46px;
+    z-index: 2;
+    writing-mode: vertical-rl;
+    font-family: var(--font-kai);
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: rgba(244, 234, 214, 0.55);
+}
+
+/* ---------- 5. 卡片通用 ---------- */
+.card {
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(70, 52, 30, 0.07);
+    transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(168, 50, 42, 0.35);
+    box-shadow: var(--shadow);
+}
+
+/* 精选诗人（首页三栏） */
+.poet-grid {
+    display: flex;
+    gap: 24px;
+}
+
+.poet-card {
+    flex: 1;
+    padding: 26px 24px;
+    text-align: center;
+}
+
+.poet-card .portrait {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(184, 137, 74, 0.5);
+    transition: border-color 0.35s, transform 0.5s;
+}
+
+.poet-card:hover .portrait {
+    border-color: var(--cinnabar);
+    transform: rotate(-4deg) scale(1.04);
+}
+
+.poet-card .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.poet-card h3 {
+    font-family: var(--font-kai);
+    font-size: 24px;
+    font-weight: normal;
+    letter-spacing: 4px;
+}
+
+.poet-card .dynasty {
+    margin: 4px 0 12px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--ink-light);
+}
+
+.poet-card .quote {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    min-height: 54px;
+}
+
+.poet-card .link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--cinnabar);
+    letter-spacing: 2px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.poet-card .link:hover {
+    border-color: var(--cinnabar);
+}
+
+/* ---------- 6. 诗人档案页 ---------- */
+.archive-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.archive-card {
+    width: calc((100% - 48px) / 3);
+    padding: 22px;
+    display: flex;
+}
+
+.archive-card .thumb {
+    width: 92px;
+    height: 120px;
+    margin-right: 16px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.archive-card .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.archive-card:hover .thumb img {
+    transform: scale(1.08);
+}
+
+.archive-card .info h3 {
+    font-family: var(--font-kai);
+    font-size: 21px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+.archive-card .info .meta {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 8px;
+}
+
+.archive-card .info p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+}
+
+.archive-card .info .link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--cinnabar);
+}
+
+.archive-card .info .link:hover {
+    text-decoration: underline;
+}
+
+/* 表格 */
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card);
+    font-size: 14px;
+}
+
+caption {
+    padding-bottom: 12px;
+    font-family: var(--font-kai);
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+}
+
+th,
+td {
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+th {
+    font-family: var(--font-kai);
+    font-size: 16px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #f7efe0;
+    background-color: #7d4b3a;
+}
+
+tr:nth-child(even) td {
+    background-color: rgba(235, 223, 198, 0.4);
+}
+
+tr:hover td {
+    background-color: rgba(168, 50, 42, 0.07);
+}
+
+/* ---------- 7. 名篇赏析页 ---------- */
+.poem-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.poem-card {
+    width: calc((100% - 52px) / 3);
+    padding: 26px 24px;
+    position: relative;
+}
+
+.poem-card .poem-title {
+    font-family: var(--font-kai);
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+}
+
+.poem-card .poem-author {
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-bottom: 14px;
+}
+
+.poem-card .poem-body {
+    font-family: var(--font-kai);
+    font-size: 16px;
+    line-height: 2.2;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+}
+
+.poem-card .poem-tag {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    font-size: 12px;
+    color: var(--cinnabar);
+    border: 1px solid rgba(168, 50, 42, 0.4);
+    border-radius: 2px;
+    padding: 0 6px;
+    letter-spacing: 1px;
+}
+
+/* 赏析要点有序列表 */
+.tips-box {
+    margin-top: 40px;
+    padding: 30px 36px;
+    background-color: rgba(251, 246, 234, 0.7);
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 4px;
+}
+
+.tips-box h3 {
+    font-family: var(--font-kai);
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.tips-box ol {
+    list-style: decimal;
+    padding-left: 22px;
+    color: var(--ink-soft);
+    line-height: 2.1;
+}
+
+.tips-box ol li {
+    margin-bottom: 6px;
+}
+
+/* 视频与音频 */
+.media-box {
+    display: flex;
+    gap: 26px;
+    margin-top: 30px;
+}
+
+.media-box > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+/* 古琴卡片底部点缀诗句，平衡左右两栏高度 */
+.media-box .audio-quote {
+    margin: auto 0 0;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+    font-family: var(--font-kai);
+    font-size: 20px;
+    line-height: 1.9;
+    letter-spacing: 2px;
+    color: var(--ink-soft);
+}
+
+.media-box .audio-quote span {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-song);
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--ink-light);
+}
+
+.media-box h3 {
+    font-family: var(--font-kai);
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.media-box video {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+    background-color: #1b1713;
+}
+
+.media-box .audio-note {
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-top: 8px;
+}
+
+.media-box audio {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ---------- 8. 关于页 / 表单 ---------- */
+.about-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.about-text {
+    flex: 1.2;
+}
+
+.about-text p {
+    margin-bottom: 14px;
+    color: var(--ink-soft);
+    text-indent: 2em;
+}
+
+.about-side {
+    flex: 0.8;
+    padding: 26px 28px;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.about-side h3 {
+    font-family: var(--font-kai);
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.about-side dl {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 2.2;
+}
+
+.about-side dt {
+    float: left;
+    width: 84px;
+    color: var(--ink-light);
+}
+
+.about-side dd {
+    margin-left: 84px;
+}
+
+/* 右侧栏：站点信息 + 视频占位 */
+.about-side-wrap {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.about-side-wrap .about-side {
+    flex: none;
+}
+
+/* 4:3 视频占位盒（放入视频后可替换为 video 标签） */
+.video-slot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--card);
+    border: 1px dashed rgba(184, 137, 74, 0.6);
+    border-radius: 6px;
+    color: var(--ink-light);
+}
+
+.video-slot .slot-title {
+    font-family: var(--font-kai);
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+}
+
+.video-slot .slot-desc {
+    margin-top: 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* 放入视频后：去掉虚线占位框，改为实线边框与深色底 */
+.video-slot.has-video {
+    border: 1px solid var(--line);
+    background-color: #1b1713;
+    overflow: hidden;
+}
+
+/* 放入视频时使用：视频铺满 4:3 区域 */
+.video-slot video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* 表单 */
+.form-box {
+    margin-top: 26px;
+    padding: 32px 36px;
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.form-box h3 {
+    font-family: var(--font-kai);
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.form-box .form-tip {
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.form-item {
+    flex: 1;
+}
+
+.form-item label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+}
+
+.form-item label span {
+    color: var(--cinnabar);
+}
+
+.form-item input[type="text"],
+.form-item input[type="email"],
+.form-item input[type="tel"],
+.form-item select,
+.form-item textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: var(--font-song);
+    font-size: 14px;
+    color: var(--ink);
+    background-color: rgba(255, 253, 247, 0.9);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-item input:focus,
+.form-item select:focus,
+.form-item textarea:focus {
+    border-color: var(--cinnabar);
+    box-shadow: 0 0 0 3px rgba(168, 50, 42, 0.1);
+}
+
+.form-item textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.radio-group,
+.check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.radio-group label,
+.check-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.form-msg {
+    font-size: 14px;
+    color: var(--jade);
+}
+
+.form-msg.error {
+    color: var(--cinnabar);
+}
+
+/* 制作人员 */
+.team {
+    display: flex;
+    gap: 24px;
+    margin-top: 26px;
+}
+
+.team-card {
+    flex: 1;
+    padding: 24px;
+    text-align: center;
+}
+
+.team-card .avatar {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 12px;
+    line-height: 76px;
+    font-family: var(--font-kai);
+    font-size: 30px;
+    color: #f7efe0;
+    background-color: var(--jade);
+    border-radius: 50%;
+}
+
+.team-card h4 {
+    font-family: var(--font-kai);
+    font-size: 19px;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+.team-card p {
+    font-size: 13px;
+    color: var(--ink-light);
+}
+
+/* ---------- 9. 页脚 ---------- */
+.footer {
+    margin-top: 40px;
+    padding: 46px 0 28px;
+    background-color: #241f19;
+    color: #c9bca6;
+    font-size: 13px;
+}
+
+.footer .footer-top {
+    display: flex;
+    gap: 40px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid rgba(201, 188, 166, 0.18);
+}
+
+.footer .f-col {
+    flex: 1;
+}
+
+.footer .f-col h4 {
+    font-family: var(--font-kai);
+    font-size: 17px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #e8d9bd;
+    margin-bottom: 10px;
+}
+
+.footer .f-col p {
+    line-height: 2;
+    color: #a89b86;
+}
+
+.footer .f-col a:hover {
+    color: #e0b267;
+}
+
+.footer .credit {
+    padding-top: 18px;
+    text-align: center;
+    color: #a4947a;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.footer .copyright {
+    padding-top: 18px;
+    text-align: center;
+    color: #8b7f6c;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* ---------- 10. 动画 ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: fadeUp 0.9s ease both;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+
+/* 锚点跳转时为吸顶导航留出空间，避免标题被遮挡 */
+.archive-card,
+.poem-card {
+    scroll-margin-top: 100px;
+}
+
+#sphere-section {
+    scroll-margin-top: 76px;
+}
+
+/* 键盘操作时的焦点提示（鼠标点击不显示） */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--cinnabar);
+    outline-offset: 3px;
+}
+
+.hero a:focus-visible,
+.sphere-section button:focus-visible {
+    outline-color: #e0b267;
+}
+
+/* 滚动进入视口时触发（由 main.js 添加 visible） */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 系统开启“减少动态效果”时关闭动画与平滑滚动 */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- 11. 响应式 ---------- */
+@media (max-width: 1240px) {
+    .container {
+        width: 100%;
+    }
+    .archive-card {
+        width: calc((100% - 24px) / 2);
+    }
+    .poem-card {
+        width: calc((100% - 26px) / 2);
+    }
+}
+
+@media (max-width: 900px) {
+    .poet-grid,
+    .media-box,
+    .about-grid,
+    .team,
+    .footer .footer-top {
+        flex-direction: column;
+    }
+    .about-side,
+    .about-side-wrap {
+        width: 100%;
+    }
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: 6px;
+    }
+    .hero .hero-desc {
+        width: 100%;
+    }
+    .nav-list li {
+        margin-left: 18px;
+    }
+    .nav-list a {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .archive-card,
+    .poem-card {
+        width: 100%;
+    }
+    .navbar .container {
+        height: auto;
+        padding: 10px 20px;
+        flex-wrap: wrap;
+    }
+    .nav-list {
+        width: 100%;
+        justify-content: space-between;
+        padding: 8px 0;
+    }
+    .nav-list li {
+        margin: 0;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 14px;
+    }
+}

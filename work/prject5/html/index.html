@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="诗酒趁年华——中国古典诗人图谱：以十位古典诗人为线索，漫游 3D 诗人星图，浏览诗人档案与十篇名作赏析。">
+    <meta name="theme-color" content="#f4ead6">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <title>诗酒趁年华 · 中国古典诗人图谱</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ball.css">
+</head>
+<body>
+
+    <!-- ========== 顶部导航 ========== -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <span class="logo-mark">诗</span>
+                <span>
+                    <span class="logo-text">诗酒趁年华</span>
+                    <span class="logo-sub">中国古典诗人图谱</span>
+                </span>
+            </a>
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="poets.html">诗人档案</a></li>
+                <li><a href="works.html">名篇赏析</a></li>
+                <li><a href="about.html">关于本站</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="main">
+
+    <!-- ========== 首页横幅 ========== -->
+    <section class="hero">
+        <img src="../images/libai.jpg" alt="古诗意境" class="hero-bg" width="471" height="630" fetchpriority="high" decoding="async">
+        <div class="container">
+            <span class="hero-tag fade-up">弘扬中华优秀传统文化</span>
+            <h1 class="fade-up delay-1">诗酒趁<em>年华</em></h1>
+            <p class="hero-desc fade-up delay-2">
+                从楚辞的瑰丽，到唐诗的恢弘，再到宋词的婉转——
+                十位诗人跨越两千年，把中国人的悲欢与山河写进了短短数行。
+                拖动星图，与他们相遇。
+            </p>
+            <div class="hero-actions fade-up delay-3">
+                <a href="#sphere-section" class="btn">探索诗人星图</a>
+                <a href="works.html" class="btn btn-ghost">品读名篇</a>
+            </div>
+        </div>
+        <p class="vertical-note">腹有诗书气自华</p>
+    </section>
+
+    <!-- ========== 3D 诗人星图 ========== -->
+    <section class="sphere-section" id="sphere-section">
+        <div class="sphere-head">
+            <h2>诗人星图</h2>
+            <p>拖拽旋转 · 滚轮缩放 · 点击头像查看诗人简介与代表作</p>
+        </div>
+
+        <div id="stage" class="stage">
+            <div id="sphere" class="sphere">
+                <div class="sphere-core"></div>
+            </div>
+
+            <div class="ball-hint">
+                <span>🖱 按住拖动旋转</span>
+                <span>⚲ 滚轮放大缩小</span>
+                <span>✦ 点击头像查看详情</span>
+            </div>
+
+            <div class="ball-controls">
+                <button type="button" id="zoomIn" title="放大">＋</button>
+                <button type="button" id="zoomOut" title="缩小">－</button>
+                <button type="button" id="resetBall" title="复位">⟳</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 精选诗人 ========== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="cn">诗坛三杰</h2>
+                <span class="en">Three Masters</span>
+                <p class="desc">李白的飘逸、杜甫的沉郁、苏轼的旷达，构成了中国人精神世界的三面镜子。</p>
+            </div>
+
+            <div class="poet-grid">
+                <a href="poets.html#libai" class="card poet-card reveal">
+                    <div class="portrait"><img src="../images/libai.jpg" alt="李白" width="471" height="630" loading="lazy" decoding="async"></div>
+                    <h3>李白</h3>
+                    <p class="dynasty">唐 · 诗仙</p>
+                    <p class="quote">“天生我材必有用，<br>千金散尽还复来。”</p>
+                    <span class="link">查看档案 →</span>
+                </a>
+
+                <a href="poets.html#dufu" class="card poet-card reveal">
+                    <div class="portrait"><img src="../images/dufu.jpg" alt="杜甫" width="571" height="757" loading="lazy" decoding="async"></div>
+                    <h3>杜甫</h3>
+                    <p class="dynasty">唐 · 诗圣</p>
+                    <p class="quote">“安得广厦千万间，<br>大庇天下寒士俱欢颜。”</p>
+                    <span class="link">查看档案 →</span>
+                </a>
+
+                <a href="poets.html#sushi" class="card poet-card reveal">
+                    <div class="portrait"><img src="../images/sushi.jpg" alt="苏轼" width="202" height="282" loading="lazy" decoding="async"></div>
+                    <h3>苏轼</h3>
+                    <p class="dynasty">宋 · 豪放词宗</p>
+                    <p class="quote">“但愿人长久，<br>千里共婵娟。”</p>
+                    <span class="link">查看档案 →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 诗脉千年 ========== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 class="cn">诗脉千年</h2>
+                <span class="en">Two Thousand Years of Poetry</span>
+            </div>
+
+            <div class="card reveal" style="padding: 34px 40px;">
+                <ul style="counter-reset: step;">
+                    <li style="position: relative; padding: 0 0 24px 46px; border-left: 1px solid rgba(184,137,74,.45);">
+                        <span style="position: absolute; left: -9px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #a8322a;"></span>
+                        <strong style="font-family: var(--font-kai); font-size: 19px; letter-spacing: 2px;">先秦 · 楚辞</strong>
+                        <p style="color: var(--ink-soft); font-size: 14px;">屈原以《离骚》开浪漫主义先河，香草美人自此成为中国诗歌的独特语汇。</p>
+                    </li>
+                    <li style="position: relative; padding: 0 0 24px 46px; border-left: 1px solid rgba(184,137,74,.45);">
+                        <span style="position: absolute; left: -9px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #b8894a;"></span>
+                        <strong style="font-family: var(--font-kai); font-size: 19px; letter-spacing: 2px;">建安 · 魏晋</strong>
+                        <p style="color: var(--ink-soft); font-size: 14px;">曹植“骨气奇高，词采华茂”；陶渊明归隐田园，为诗歌开辟了一片安静的山水。</p>
+                    </li>
+                    <li style="position: relative; padding: 0 0 24px 46px; border-left: 1px solid rgba(184,137,74,.45);">
+                        <span style="position: absolute; left: -9px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #4f6b5d;"></span>
+                        <strong style="font-family: var(--font-kai); font-size: 19px; letter-spacing: 2px;">盛唐 · 气象</strong>
+                        <p style="color: var(--ink-soft); font-size: 14px;">李白与杜甫双峰并峙，王维以画入诗，边塞诗在李益笔下吹响苍凉的芦管。</p>
+                    </li>
+                    <li style="position: relative; padding: 0 0 0 46px;">
+                        <span style="position: absolute; left: -9px; top: 4px; width: 17px; height: 17px; border-radius: 50%; background: #7d4b3a;"></span>
+                        <strong style="font-family: var(--font-kai); font-size: 19px; letter-spacing: 2px;">两宋 · 词韵</strong>
+                        <p style="color: var(--ink-soft); font-size: 14px;">苏轼开豪放一派，李清照以婉约之笔写尽家国之思，王安石于诗中寄托胸襟。</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 古音伴读 ========== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="card reveal" style="display: flex; align-items: center; gap: 30px; padding: 28px 36px;">
+                <div style="flex: 1;">
+                    <h2 style="font-family: var(--font-kai); font-size: 24px; font-weight: normal; letter-spacing: 4px;">古音伴读</h2>
+                    <p style="color: var(--ink-soft); font-size: 14px; margin-top: 6px;">
+                        一段以五声音阶写成的古琴小调，播放后可以一边听曲，一边在星图中漫游。
+                    </p>
+                </div>
+                <button type="button" id="audioToggle" class="btn" style="flex-shrink: 0;">▶ 播放古音</button>
+                <audio id="bgm" src="../audio/guqin.wav" loop preload="none"></audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 页脚 ========== -->
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="f-col">
+                    <h4>关于本站</h4>
+                    <p>“诗酒趁年华”是一个弘扬中华优秀传统文化的公益学习站点，以十位古典诗人为线索，串联起两千年的中国诗歌史。</p>
+                </div>
+                <div class="f-col">
+                    <h4>联系我们</h4>
+                    <p>邮箱：<a href="mailto:shijiu@example.com">shijiu@example.com</a><br>电话：<a href="tel:02888886666">028-8888 6666</a><br>地址：四川省成都市 · 文墨书院</p>
+                </div>
+            </div>
+            <p class="credit">制作人员：李世林</p>
+            <p class="copyright">© <span id="year">2025</span> 诗酒趁年华 · 中国古典诗人图谱　|　本站内容仅用于教学演示，图片与诗文版权归原作者所有</p>
+        </div>
+    </footer>
+
+    <!-- ========== 诗人详情弹窗 ========== -->
+    <div class="modal" id="poetModal" role="dialog" aria-modal="true" aria-label="诗人简介">
+        <div class="modal-card">
+            <button type="button" class="m-close" id="mClose" aria-label="关闭">×</button>
+            <div class="m-left">
+                <img id="mPortrait" src="../images/libai.jpg" alt="诗人画像" decoding="async">
+            </div>
+            <div class="m-right">
+                <p class="m-dynasty" id="mDynasty">唐 · 701—762 · 诗仙</p>
+                <h3 id="mName">李白<small>LI BAI</small></h3>
+                <p class="m-intro" id="mIntro"></p>
+                <h4>代表作品</h4>
+                <div id="mWorks"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/poets-data.js"></script>
+    <script src="../js/ball.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

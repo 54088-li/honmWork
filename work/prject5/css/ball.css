@@ -1,0 +1,375 @@
+/* ==========================================================
+   3D 诗人星图 & 诗人详情弹窗  ball.css
+   ========================================================== */
+
+/* ---------- 星图容器 ---------- */
+.sphere-section {
+    position: relative;
+    padding: 56px 0 64px;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(84, 66, 45, 0.55), transparent 60%),
+        linear-gradient(180deg, #1d1915 0%, #262019 50%, #1d1915 100%);
+    overflow: hidden;
+}
+
+.sphere-section::before {
+    /* 星点背景 */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 12% 22%, rgba(240, 224, 190, 0.7), transparent),
+        radial-gradient(1px 1px at 28% 68%, rgba(240, 224, 190, 0.55), transparent),
+        radial-gradient(1px 1px at 46% 15%, rgba(240, 224, 190, 0.5), transparent),
+        radial-gradient(1px 1px at 62% 78%, rgba(240, 224, 190, 0.6), transparent),
+        radial-gradient(1px 1px at 78% 32%, rgba(240, 224, 190, 0.45), transparent),
+        radial-gradient(1px 1px at 90% 62%, rgba(240, 224, 190, 0.6), transparent),
+        radial-gradient(1px 1px at 36% 42%, rgba(240, 224, 190, 0.4), transparent),
+        radial-gradient(1px 1px at 70% 12%, rgba(240, 224, 190, 0.5), transparent);
+    opacity: 0.8;
+}
+
+.sphere-head {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #efe3c8;
+}
+
+.sphere-head h2 {
+    font-family: var(--font-kai);
+    font-size: 34px;
+    font-weight: normal;
+    letter-spacing: 8px;
+}
+
+.sphere-head p {
+    margin-top: 8px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #a89a80;
+}
+
+/* ---------- 3D 舞台 ---------- */
+.stage {
+    position: relative;
+    z-index: 2;
+    height: 580px;
+    margin-top: 10px;
+    perspective: 1400px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.stage.dragging {
+    cursor: grabbing;
+}
+
+/* 球体：内部所有节点保持 3D 空间 */
+.sphere {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+.sphere-core {
+    position: absolute;
+    left: -150px;
+    top: -150px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 178, 103, 0.16), transparent 68%);
+    filter: blur(4px);
+}
+
+/* 经纬线：用圆环配合 rotateY 模拟球体网格 */
+.ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: 1px solid rgba(224, 178, 103, 0.16);
+    border-radius: 50%;
+}
+
+/* ---------- 诗人节点 ---------- */
+.node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 104px;
+    height: 104px;
+    margin-left: -52px;
+    margin-top: -46px;
+    text-align: center;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+}
+
+.node .dot {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(224, 178, 103, 0.5);
+    background-color: #2b2520;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.node .dot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.node .name {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-kai);
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #e8d9bd;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+}
+
+.node:hover .dot,
+.node:focus .dot {
+    border-color: #e0b267;
+    box-shadow: 0 0 20px rgba(224, 178, 103, 0.85);
+    transform: scale(1.12);
+}
+
+.node:hover .name,
+.node:focus .name {
+    color: #f0c988;
+}
+
+.node:focus {
+    outline: none;
+}
+
+/* ---------- 控制区 ---------- */
+.ball-controls {
+    position: absolute;
+    right: 26px;
+    bottom: 22px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+
+.ball-controls button {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    color: #e8d9bd;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(224, 178, 103, 0.32);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.ball-controls button:hover {
+    color: #1d1915;
+    background-color: #e0b267;
+}
+
+.ball-hint {
+    position: absolute;
+    left: 26px;
+    bottom: 26px;
+    z-index: 3;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(232, 217, 189, 0.55);
+}
+
+.ball-hint span {
+    margin-right: 16px;
+}
+
+/* ---------- 诗人详情弹窗 ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(20, 16, 12, 0.76);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.modal.open {
+    display: flex;
+    animation: fadeIn 0.3s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-card {
+    position: relative;
+    display: flex;
+    width: 880px;
+    max-width: 100%;
+    max-height: 86vh;
+    overflow: auto;
+    background-color: var(--card);
+    border-radius: 8px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    animation: fadeUp 0.4s ease both;
+}
+
+.modal-card .m-left {
+    flex-shrink: 0;
+    width: 300px;
+    background-color: #e7d8bb;
+}
+
+.modal-card .m-left img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.modal-card .m-right {
+    flex: 1;
+    padding: 34px 38px;
+}
+
+.m-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ink-soft);
+    background-color: transparent;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.m-close:hover {
+    color: var(--cinnabar);
+    border-color: var(--cinnabar);
+    transform: rotate(90deg);
+}
+
+.m-right .m-dynasty {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--ink-light);
+}
+
+.m-right h3 {
+    font-family: var(--font-kai);
+    font-size: 32px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    margin: 2px 0 10px;
+}
+
+.m-right h3 small {
+    font-family: var(--font-hei);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--ink-light);
+    margin-left: 10px;
+}
+
+.m-right .m-intro {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 2;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.m-right h4 {
+    margin: 16px 0 10px;
+    font-family: var(--font-kai);
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: var(--cinnabar);
+}
+
+.m-work {
+    margin-bottom: 12px;
+}
+
+.m-work .w-title {
+    font-family: var(--font-kai);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.m-work .w-line {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+}
+
+.modal-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-card::-webkit-scrollbar-thumb {
+    background-color: rgba(120, 96, 62, 0.35);
+    border-radius: 3px;
+}
+
+@media (max-width: 760px) {
+    /* 移动端加高舞台，让球体、操作提示与按钮互不重叠 */
+    .stage {
+        height: 500px;
+        margin-bottom: 8px;
+    }
+    .modal-card {
+        flex-direction: column;
+    }
+    .modal-card .m-left {
+        width: 100%;
+        height: 240px;
+    }
+    .modal-card .m-right {
+        padding: 24px;
+    }
+    .ball-controls {
+        top: 6px;
+        right: 10px;
+        bottom: auto;
+    }
+    .ball-hint {
+        left: 16px;
+        right: 16px;
+        bottom: 14px;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+    .ball-hint span {
+        margin: 0 6px;
+    }
+    .ball-hint span:nth-child(2) {
+        display: none;
+    }
+}
