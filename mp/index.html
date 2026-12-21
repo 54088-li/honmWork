@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffb8d4" />
+  <title>一个小问题</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 20%,
+          #fff0f7 0%, #ffd6e8 35%, #ffb6d5 70%, #ff9ec9 100%);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* 背景漂浮光斑 */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.55;
+      pointer-events: none;
+      animation: float 14s ease-in-out infinite;
+    }
+
+    .blob.b1 {
+      width: 320px;
+      height: 320px;
+      background: #ff8fc0;
+      top: -90px;
+      left: -70px;
+    }
+
+    .blob.b2 {
+      width: 260px;
+      height: 260px;
+      background: #ffd166;
+      bottom: -80px;
+      right: -60px;
+      animation-delay: -5s;
+    }
+
+    .blob.b3 {
+      width: 220px;
+      height: 220px;
+      background: #b388ff;
+      top: 40%;
+      right: 8%;
+      animation-delay: -9s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(20px, -30px, 0) scale(1.12);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(560px, 100%);
+      padding: clamp(28px, 6vw, 52px) clamp(20px, 5vw, 44px);
+      text-align: center;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 24px 60px rgba(214, 76, 130, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      animation: popIn 0.7s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .emoji {
+      display: block;
+      font-size: clamp(38px, 9vw, 58px);
+      line-height: 1;
+      margin-bottom: 14px;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      15% {
+        transform: scale(1.18);
+      }
+
+      30% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.12);
+      }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 6.4vw, 34px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.35;
+      color: #c2185b;
+    }
+
+    .sub {
+      margin: 0 0 clamp(24px, 6vw, 36px);
+      font-size: clamp(14px, 3.6vw, 16px);
+      line-height: 1.6;
+      color: #a5617f;
+      min-height: 1.6em;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: clamp(15px, 4vw, 17px);
+      font-weight: 700;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.28s ease,
+        filter 0.28s ease;
+    }
+
+    #yes {
+      color: #fff;
+      background: linear-gradient(135deg, #ff5e94, #ff2d6f);
+      box-shadow: 0 10px 24px rgba(255, 45, 111, 0.38);
+      animation: yesPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes yesPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 10px 24px rgba(255, 45, 111, 0.38),
+          0 0 0 0 rgba(255, 45, 111, 0.45);
+      }
+
+      70% {
+        box-shadow: 0 10px 24px rgba(255, 45, 111, 0.38),
+          0 0 0 16px rgba(255, 45, 111, 0);
+      }
+    }
+
+    #yes:hover {
+      filter: brightness(1.06);
+    }
+
+    #no {
+      color: #8a5a72;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(214, 150, 180, 0.4);
+      box-shadow: 0 8px 20px rgba(180, 120, 150, 0.2);
+    }
+
+    .done .btns {
+      display: none;
+    }
+
+    /* 飘落的爱心 */
+    .heart {
+      position: fixed;
+      top: -12vh;
+      z-index: 99;
+      pointer-events: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+
+      8% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate3d(var(--x), 118vh, 0) rotate(var(--r));
+        opacity: 0.9;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="card" id="card">
+    <span class="emoji" id="emoji">💌</span>
+    <h1 id="question">你愿意做我女朋友吗？</h1>
+    <p class="sub" id="sub">认真地问，不是开玩笑。</p>
+
+    <div class="btns">
+      <button id="yes" type="button">愿意 ❤</button>
+      <button id="no" type="button">再想想</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const card = document.getElementById('card');
+      const yesBtn = document.getElementById('yes');
+      const noBtn = document.getElementById('no');
+      const question = document.getElementById('question');
+      const sub = document.getElementById('sub');
+      const emoji = document.getElementById('emoji');
+
+      /* 拒绝按钮每逃一次就换一句文案 */
+      const noTexts = [
+        '再想想',
+        '真的不考虑吗？',
+        '我会很伤心的…',
+        '你忍心吗 🥺',
+        '求求你了',
+        '不许点我！',
+        '这个按钮坏掉了',
+        '点不动的啦',
+        '还是点左边吧',
+        'QAQ',
+        '……'
+      ];
+
+      let dodges = 0;
+      let accepted = false;
+
+      /* 躲避：随机跳到附近位置，同时缩小自己、放大「愿意」 */
+      function dodge(e) {
+        if (accepted) return;
+
+        // 桌面端鼠标一靠近就跑；触屏只在点击时跑一次
+        if (e && e.type === 'pointerenter' && e.pointerType !== 'mouse') return;
+
+        dodges++;
+
+        const rect = noBtn.getBoundingClientRect();
+        const pad = 10;
+
+        // 允许的位移区间（保证按钮不跑出屏幕）
+        const minX = pad - rect.left;
+        const maxX = window.innerWidth - pad - rect.right;
+        const minY = pad - rect.top;
+        const maxY = window.innerHeight - pad - rect.bottom;
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 50 + Math.random() * 90;
+
+        let dx = Math.cos(angle) * dist;
+        let dy = Math.sin(angle) * dist;
+
+        dx = Math.min(maxX, Math.max(minX, dx));
+        dy = Math.min(maxY, Math.max(minY, dy));
+
+        const noScale = Math.max(0.62, 1 - dodges * 0.055);
+        const yesScale = Math.min(1.7, 1 + dodges * 0.09);
+
+        noBtn.style.transform =
+          'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + noScale.toFixed(3) + ')';
+        noBtn.textContent = noTexts[Math.min(dodges, noTexts.length - 1)];
+        yesBtn.style.transform = 'scale(' + yesScale.toFixed(3) + ')';
+      }
+
+      noBtn.addEventListener('pointerenter', dodge);
+      noBtn.addEventListener('click', dodge);
+
+      /* 答应 */
+      function accept() {
+        if (accepted) return;
+        accepted = true;
+
+        card.classList.add('done');
+        emoji.textContent = '💖';
+        question.textContent = '我就知道 ❤️';
+        sub.textContent = '我也是。以后请多指教～';
+
+        rainHearts();
+      }
+
+      yesBtn.addEventListener('click', accept);
+
+      /* 爱心雨 */
+      function rainHearts() {
+        const glyphs = ['❤️', '💕', '💖', '💗', '💘', '💞', '✨', '🌹'];
+
+        for (let i = 0; i < 90; i++) {
+          const el = document.createElement('div');
+          el.className = 'heart';
+          el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+
+          el.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+          el.style.fontSize = (12 + Math.random() * 26).toFixed(0) + 'px';
+          el.style.animationDuration = (3.2 + Math.random() * 4).toFixed(2) + 's';
+          el.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+          el.style.setProperty('--x', (Math.random() * 200 - 100).toFixed(0) + 'px');
+          el.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+
+          document.body.appendChild(el);
+          el.addEventListener('animationend', function () { el.remove(); });
+        }
+      }
+    })();
+  </script>
+</body>
+
+</html>
